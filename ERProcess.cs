@@ -2194,6 +2194,10 @@ namespace EldenRingTool
 
                         // get name
                         string itemName = beforeLast.Substring(0, secondLastComma).Trim();
+                        if (itemName.Length >= 2 && itemName[0] == '"' && itemName[itemName.Length - 1] == '"')
+                        {
+                            itemName = itemName.Substring(1, itemName.Length - 2).Replace("\"\"", "\"");
+                        }
 
                         ret.Add((itemName, id, category));
                     }
